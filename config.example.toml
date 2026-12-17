@@ -1,0 +1,33 @@
+# Copy to config.toml and adapt the sources. 1–4 entries are supported.
+[server]
+port = 8091
+
+[output]
+panel_width = 1280
+panel_height = 751
+header_height = 32
+jpeg_quality = 88
+
+[capture]
+socket_timeout = 2.5
+deadline = 3.0
+
+[[sources]]
+name = "IP CAM"
+url = "http://127.0.0.1:1984/api/frame.jpeg?src=ip_camera&width=1280"
+rotate = 0
+
+[[sources]]
+name = "WEB CAM"
+url = "http://127.0.0.1:8080/?action=snapshot"
+rotate = 180
+flip_horizontal = false
+flip_vertical = false
+
+# [[sources]]
+# name = "CAM 3"
+# url = "http://camera3.example.invalid/snapshot.jpg"
+
+# [[sources]]
+# name = "CAM 4"
+# url = "http://camera4.example.invalid/snapshot.jpg"

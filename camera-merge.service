@@ -1,0 +1,22 @@
+[Unit]
+Description=Camera Merge - on-demand multi-camera JPEG compositor
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+LoadCredential=config.toml:/etc/camera-merge/config.toml
+ExecStart=/usr/bin/python3 -u /opt/camera-merge/camera_merge.py --config %d/config.toml serve
+Restart=on-failure
+RestartSec=5s
+Nice=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

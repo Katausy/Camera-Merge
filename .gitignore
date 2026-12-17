@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Camera Merge local configuration and photographs
+config.toml
+.env
+.env.*
+*.jpg
+*.jpeg
